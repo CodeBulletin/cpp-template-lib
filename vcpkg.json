@@ -1,5 +1,5 @@
 {
-  "name": "mylib",
+  "name": "@OTHERNAME@",
   "version": "0.1.0",
-  "dependencies": []
+  "dependencies": [@PACKAGES@]
 }

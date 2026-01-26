@@ -1,0 +1,155 @@
+{
+  "vars": [
+    "NAME",
+    "OTHERNAME",
+    "PACKAGES",
+    "PKGIMPORT",
+    "PKGLINK",
+    "LINKER",
+    "VERSION",
+    "AUTHOR",
+    "HEADER_ONLY"
+  ],
+  "inputs": {
+    "include": {
+      "display": "Libraries To Include",
+      "type": "MultiSelect",
+      "options": [
+        "ftxui",
+        "curlcpp",
+        "nlohmann_json",
+        "cli11",
+        "spdlog",
+        "fmt",
+        "sqlite3",
+        "inih",
+        "yaml-cpp",
+        "toml11",
+        "sfml",
+        "imgui-sfml"
+      ],
+      "default": []
+    },
+
+    "linking": {
+      "display": "Linking Method",
+      "type": "Select",
+      "options": ["Static", "Dynamic"],
+      "default": "Dynamic"
+    },
+
+    "header_only": {
+      "display": "Build as Header-Only Library",
+      "type": "Boolean",
+      "default": false
+    },
+
+    "author": {
+      "display": "Author Name",
+      "type": "String",
+      "default": ""
+    },
+
+    "version": {
+      "display": "Version",
+      "type": "String",
+      "default": ""
+    },
+
+    "derive": {
+      "PACKAGES": {
+        "from": "include",
+        "map": {
+          "ftxui": "\"ftxui\"",
+          "curlcpp": "\"curlcpp\"",
+          "nlohmann_json": "\"nlohmann-json\"",
+          "cli11": "\"cli11\"",
+          "spdlog": "\"spdlog\"",
+          "fmt": "\"fmt\"",
+          "sqlite3": "\"sqlite3\"",
+          "inih": "\"inih\"",
+          "yaml-cpp": "\"yaml-cpp\"",
+          "toml11": "\"toml11\"",
+          "sfml": "\"sfml\"",
+          "imgui-sfml": "\"imgui-sfml\""
+        },
+        "join": ", "
+      },
+
+      "PKGIMPORT": {
+        "from": "include",
+        "map": {
+          "ftxui": "find_package(ftxui CONFIG REQUIRED)",
+          "curlcpp": "find_package(curlcpp CONFIG REQUIRED)",
+          "nlohmann_json": "find_package(nlohmann_json CONFIG REQUIRED)",
+          "cli11": "find_package(CLI11 CONFIG REQUIRED)",
+          "spdlog": "find_package(spdlog CONFIG REQUIRED)",
+          "fmt": "find_package(fmt CONFIG REQUIRED)",
+          "sqlite3": "find_package(unofficial-sqlite3 CONFIG REQUIRED)",
+          "inih": "find_package(unofficial-inih CONFIG REQUIRED)",
+          "yaml-cpp": "find_package(yaml-cpp CONFIG REQUIRED)",
+          "toml11": "find_package(toml11 CONFIG REQUIRED)",
+          "sfml": "option(BUILD_EXAMPLES \"Build the examples\" OFF)\nfind_package(SFML COMPONENTS Network Graphics Window Audio System CONFIG REQUIRED)",
+          "imgui-sfml": "find_package(ImGui-SFML CONFIG REQUIRED)"
+        },
+        "join": "\n"
+      },
+
+      "PKGLINK": {
+        "from": "include",
+        "map": {
+          "ftxui": "ftxui::screen ftxui::dom ftxui::component",
+          "curlcpp": "curlcpp::curlcpp",
+          "nlohmann_json": "nlohmann_json::nlohmann_json",
+          "cli11": "CLI11::CLI11",
+          "spdlog": "spdlog::spdlog",
+          "fmt": "fmt::fmt",
+          "sqlite3": "unofficial::sqlite3::sqlite3",
+          "inih": "unofficial::inih::inireader",
+          "yaml-cpp": "yaml-cpp",
+          "toml11": "toml11::toml11",
+          "sfml": "SFML::System SFML::Window SFML::Graphics SFML::Audio SFML::Network",
+          "imgui-sfml": "ImGui-SFML::ImGui-SFML"
+        },
+        "join": " "
+      },
+
+      "LINKER": {
+        "from": "linking",
+        "map": {
+          "Static": "OFF",
+          "Dynamic": "ON"
+        }
+      },
+
+      "HEADER_ONLY": {
+        "from": "header_only",
+        "map": {
+          "true": "ON",
+          "false": "OFF"
+        }
+      },
+
+      "AUTHOR": {
+        "from": "author"
+      },
+
+      "VERSION": {
+        "from": "version",
+        "regex": {
+          "code": "[^a-zA-Z0-9\\.]+",
+          "replaceWith": "_"
+        }
+      }
+    }
+  },
+  "filesToExclude": [],
+  "postCreateCommands": [
+    "rm -rf .template",
+    "rm -rf .git",
+    "git init",
+    "git add .",
+    "git commit -m \"Initial commit from template\""
+  ],
+  "postCreateNotes": "Your C++ console application template has been created successfully!"
+}

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(mylib VERSION 0.1.0 LANGUAGES CXX)
+project(@NAME@ VERSION 0.1.0 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 
@@ -8,9 +8,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Install under <prefix>/<project>
-set(PROJECT_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}")
+set(PROJECT_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/bin/lib/${PROJECT_NAME}")
 
 option(LIB_HEADER_ONLY "Build as header-only library" OFF)
+
+configure_file(
+    version.h.in
+    ${CMAKE_BINARY_DIR}/version.h
+)
 
 # -------------------------
 # Library target

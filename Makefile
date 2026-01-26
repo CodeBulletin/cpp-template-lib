@@ -1,9 +1,12 @@
-PRESET    ?= default
-BUILD_DIR ?= build
+PRESET    ?= debug
+
+OUT_DIR		 ?= build
+BUILD_DIR    := $(OUT_DIR)/$(PRESET)
+
 CACHE_DIR ?= .cache
 ARGS	  ?=
-HEADER_ONLY ?= ON
-SHARED      ?= OFF
+HEADER_ONLY ?= @HEADER_ONLY@
+SHARED      ?= @LINKER@
 
 EXAMPLES := $(basename $(notdir $(wildcard examples/*.cpp)))
 
@@ -45,6 +48,9 @@ uninstall:
 clean:
 	rm -rf $(BUILD_DIR)
 	rm -rf $(CACHE_DIR)
+	rm -rf compile_commands.json
+	rm -rf CMakeFiles
+	rm -f CMakeCache.txt
 
 rebuild: clean build
 
