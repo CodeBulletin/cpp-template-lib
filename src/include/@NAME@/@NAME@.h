@@ -1,7 +1,7 @@
 #ifndef @NAME@_H
 #define @NAME@_H
 #include <string>
-#include <version.h>
+#include <@NAME@/version.h>
 
 namespace @NAME@ {
     inline std::string greet(std::string_view name) {
