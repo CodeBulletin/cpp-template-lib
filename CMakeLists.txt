@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Install under <prefix>/<project>
-set(PROJECT_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/${PROJECT_NAME}")
+set(PROJECT_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}")
 
 option(LIB_HEADER_ONLY "Build as header-only library" OFF)
 
@@ -35,14 +35,14 @@ add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
 if (LIB_HEADER_ONLY)
     target_include_directories(${PROJECT_NAME}
         INTERFACE
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/include>
             $<BUILD_INTERFACE:${CMAKE_BINARY_DIR}>/include
             $<INSTALL_INTERFACE:include>
     )
 else()
     target_include_directories(${PROJECT_NAME}
         PUBLIC
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/include>
             $<BUILD_INTERFACE:${CMAKE_BINARY_DIR}>/include
             $<INSTALL_INTERFACE:include>
     )
@@ -80,7 +80,7 @@ install(
 
 install(EXPORT ${PROJECT_NAME}Targets
     NAMESPACE ${PROJECT_NAME}::
-    DESTINATION ${PROJECT_INSTALL_DIR}/bin/cmake/${PROJECT_NAME}
+    DESTINATION ${PROJECT_INSTALL_DIR}/${PROJECT_NAME}
 )
 
 include(CMakePackageConfigHelpers)
@@ -94,13 +94,13 @@ write_basic_package_version_file(
 configure_package_config_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/${PROJECT_NAME}Config.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
-    INSTALL_DESTINATION ${PROJECT_INSTALL_DIR}/lib/cmake/${PROJECT_NAME}
+    INSTALL_DESTINATION ${PROJECT_INSTALL_DIR}/${PROJECT_NAME}
 )
 
 install(FILES
     "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
     "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
-    DESTINATION ${PROJECT_INSTALL_DIR}/lib/cmake/${PROJECT_NAME}
+    DESTINATION ${PROJECT_INSTALL_DIR}/${PROJECT_NAME}
 )
 
 # -------------------------

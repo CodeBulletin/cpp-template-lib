@@ -23,6 +23,8 @@ namespace @NAME@ {
     inline std::string name() {
         return PROJECT_NAME;
     }
+
+    int multiply(int a, int b);
 }
 
 #endif // @NAME@_H
