@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 project(@NAME@ VERSION 0.1.0 LANGUAGES CXX)
+set(PROJECT_AUTHOR @AUTHOR@)
 
 include(GNUInstallDirs)
 
@@ -8,13 +9,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Install under <prefix>/<project>
-set(PROJECT_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/bin/lib/${PROJECT_NAME}")
+set(PROJECT_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/${PROJECT_NAME}")
 
 option(LIB_HEADER_ONLY "Build as header-only library" OFF)
 
 configure_file(
     version.h.in
-    ${CMAKE_BINARY_DIR}/version.h
+    ${CMAKE_BINARY_DIR}/include/${PROJECT_NAME}/version.h
 )
 
 # -------------------------
@@ -24,7 +25,7 @@ if (LIB_HEADER_ONLY)
     add_library(${PROJECT_NAME} INTERFACE)
 else()
     option(BUILD_SHARED_LIBS "Build shared libraries" ON)
-    add_library(${PROJECT_NAME} src/lib.cpp)
+    add_library(${PROJECT_NAME} src/@NAME@.cpp)
     target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)
 endif()
 
@@ -35,12 +36,14 @@ if (LIB_HEADER_ONLY)
     target_include_directories(${PROJECT_NAME}
         INTERFACE
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+            $<BUILD_INTERFACE:${CMAKE_BINARY_DIR}>/include
             $<INSTALL_INTERFACE:include>
     )
 else()
     target_include_directories(${PROJECT_NAME}
         PUBLIC
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+            $<BUILD_INTERFACE:${CMAKE_BINARY_DIR}>/include
             $<INSTALL_INTERFACE:include>
     )
 endif()
@@ -61,18 +64,23 @@ endforeach()
 # -------------------------
 install(TARGETS ${PROJECT_NAME}
     EXPORT ${PROJECT_NAME}Targets
-    ARCHIVE DESTINATION ${PROJECT_INSTALL_DIR}/lib
-    LIBRARY DESTINATION ${PROJECT_INSTALL_DIR}/lib
+    ARCHIVE DESTINATION ${PROJECT_INSTALL_DIR}/bin
+    LIBRARY DESTINATION ${PROJECT_INSTALL_DIR}/bin
     RUNTIME DESTINATION ${PROJECT_INSTALL_DIR}/bin
 )
 
-install(DIRECTORY include/
+install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/include/${PROJECT_NAME}
     DESTINATION ${PROJECT_INSTALL_DIR}/include
+)
+
+install(
+    FILES ${CMAKE_CURRENT_BINARY_DIR}/include/${PROJECT_NAME}/version.h
+    DESTINATION ${PROJECT_INSTALL_DIR}/include/${PROJECT_NAME}
 )
 
 install(EXPORT ${PROJECT_NAME}Targets
     NAMESPACE ${PROJECT_NAME}::
-    DESTINATION ${PROJECT_INSTALL_DIR}/lib/cmake/${PROJECT_NAME}
+    DESTINATION ${PROJECT_INSTALL_DIR}/bin/cmake/${PROJECT_NAME}
 )
 
 include(CMakePackageConfigHelpers)

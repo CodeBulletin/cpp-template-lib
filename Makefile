@@ -17,12 +17,14 @@ build:
       -DLIB_HEADER_ONLY=$(HEADER_ONLY) \
       -DBUILD_SHARED_LIBS=$(SHARED)
 	cmake --build $(BUILD_DIR)
+	ln -sf $(BUILD_DIR)/compile_commands.json compile_commands.json
 
 examples:
 	@echo "Available examples:"
 	@for e in $(EXAMPLES); do echo "  - $$e"; done
 
 run-example: build
+	clear
 	@if [ -z "$(filter-out $@,$(MAKECMDGOALS))" ]; then \
 		echo "Usage: make run-example <example-name> [ARGS=\"...\"]"; \
 		echo "Available examples:"; \
@@ -32,6 +34,7 @@ run-example: build
 	@./$(BUILD_DIR)/example_$(filter-out $@,$(MAKECMDGOALS)) $(ARGS)
 
 run-all-examples: build
+	clear
 	@set -e; \
 	for e in $(EXAMPLES); do \
 		echo "▶ Running example: $$e"; \
@@ -39,9 +42,13 @@ run-all-examples: build
 		echo; \
 	done
 
+install: PRESET := release
+install: BUILD_DIR := $(OUT_DIR)/$(PRESET)
 install: build
 	cmake --install $(BUILD_DIR)
 
+uninstall: PRESET := release
+uninstall: BUILD_DIR := $(OUT_DIR)/$(PRESET)
 uninstall:
 	cmake --build $(BUILD_DIR) --target uninstall
 
